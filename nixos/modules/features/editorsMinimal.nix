@@ -28,16 +28,19 @@
 
   perSystem =
     { pkgs, ... }:
+    let
+      wakatimeRev = "548a9b45c451f72a06302700b72c69709679930a";
+    in
     {
       packages.wakatime-cli = pkgs.wakatime-cli.overrideAttrs {
-        version = "2.28.4-sprocket-aaf6850";
+        version = "2.28.4-sprocket-${builtins.substring 0 7 wakatimeRev}";
         # Sprocket's AI activity parser is not released upstream yet.
         # https://github.com/wakatime/wakatime-cli/pull/1681
         src = pkgs.fetchFromGitHub {
           owner = "Amronos";
           repo = "wakatime-cli";
-          rev = "aaf685089d548701b7b8a536cec3a324e75e80c4";
-          hash = "sha256-mxKt39Lgi6tKO3htroFoBrtsbkzTiBCEywuuYJBnzAc=";
+          rev = wakatimeRev;
+          hash = "sha256-ktblj8ttpKXGaJt0HKg/NoDEVGSnvkv16dhWlrAeGh0=";
         };
         vendorHash = "sha256-ElSlITp0zD77nn2afNeAn/Dn17je+hyKD+mCLevBZGE=";
       };
