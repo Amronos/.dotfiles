@@ -5,7 +5,6 @@
       config,
       lib,
       modulesPath,
-      pkgs,
       ...
     }:
 
@@ -45,18 +44,5 @@
 
       nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
       hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
-
-      hardware.graphics = {
-        enable = true;
-        enable32Bit = true;
-      };
-      services.xserver.videoDrivers = [ "amdgpu" ];
-
-      services.libinput.enable = true;
-
-      environment.systemPackages = with pkgs; [
-        libglvnd
-        mesa
-      ];
     };
 }
