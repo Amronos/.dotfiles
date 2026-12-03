@@ -1,29 +1,64 @@
 { ... }:
 {
   flake.nixosModules.asusConfiguration =
-    { self, ... }:
+    {
+      self,
+      lib,
+      pkgs,
+      ...
+    }:
     {
       imports = [
         self.nixosModules.asusHardware
         self.nixosModules.nixThings
-        self.nixosModules.browsers
-        self.nixosModules.desktop
         self.nixosModules.editorsMinimal
         self.nixosModules.fonts
         self.nixosModules.gitMinimal
         self.nixosModules.languages
-        self.nixosModules.networking
-        self.nixosModules.powerManagement
-        self.nixosModules.security
-        self.nixosModules.sound
         self.nixosModules.tailscale
-        self.nixosModules.terminal
-        self.nixosModules.users
         self.nixosModules.utilities
         self.nixosModules.virtualisation
       ];
 
       networking.hostName = "asus";
+      networking.networkmanager.enable = true;
+      time.timeZone = "Asia/Kolkata";
+
+      # Tailscale SSH replaces sshd; the laptop keyboard is the fallback if Tailscale breaks.
+      services.openssh.enable = lib.mkForce false;
+      networking.firewall.trustedInterfaces = [ "tailscale0" ];
+
+      services.logind.settings.Login = {
+        HandleLidSwitch = "ignore";
+        HandleLidSwitchExternalPower = "ignore";
+        HandleLidSwitchDocked = "ignore";
+      };
+
+      users.users.amronos = {
+        isNormalUser = true;
+        extraGroups = [
+          "docker"
+          "networkmanager"
+          "wheel"
+        ];
+      };
+      security.sudo.wheelNeedsPassword = false;
+      nix.settings.trusted-users = [
+        "root"
+        "amronos"
+      ];
+
+      environment.systemPackages = with pkgs; [
+        ghostty.terminfo
+      ];
+
+      programs.bash = {
+        enable = true;
+        shellAliases = {
+          os-rebuild = "sudo nixos-rebuild switch --flake ~/.dotfiles/nixos#asus --print-build-logs";
+          vim = "nvim";
+        };
+      };
 
       # See https://wiki.nixos.org/wiki/FAQ/When_do_I_update_stateVersion before changing this value.
       system.stateVersion = "25.05"; # Did you read the comment?
