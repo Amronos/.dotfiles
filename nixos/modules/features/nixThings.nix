@@ -28,14 +28,18 @@
         expat
         glib
         libgbm
+        libice
+        libsm
         libx11
         libxcb
         libxcomposite
         libxdamage
         libxext
         libxfixes
+        libxi
         libxkbcommon
         libxrandr
+        libxrender
         nspr
         nss
         pango
