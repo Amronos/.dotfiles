@@ -28,6 +28,11 @@
       services.openssh.enable = lib.mkForce false;
       networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
+      services.tailscale = {
+        useRoutingFeatures = "server";
+        extraSetFlags = [ "--advertise-exit-node" ];
+      };
+
       services.logind.settings.Login = {
         HandleLidSwitch = "ignore";
         HandleLidSwitchExternalPower = "ignore";
