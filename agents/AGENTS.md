@@ -2,4 +2,7 @@
 - Whenever using my account to write something on GitHub, mention "Written by <Model Name> (<model-slug>) through <Harness>."
 - Never work in the main worktree.
 - Always create/update PRs with your changes as needed.
+- Create stacked/parallel PRs for your changes as needed.
 - Feel free to commit, branch, and spin up worktrees as you please.
+- Create worktrees in `<project-folder>/.worktrees`.
+- Never use gpt-6.1-sol, gpt-6.2-sol, and gpt-6.2-astra.
