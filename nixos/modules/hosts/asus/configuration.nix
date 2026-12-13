@@ -48,6 +48,22 @@
       };
       users.users.jellyfin.extraGroups = [ "render" ];
 
+      virtualisation.oci-containers = {
+        backend = "docker";
+        containers.feishin = {
+          image = "ghcr.io/jeffvli/feishin:1.17.0";
+          # Keep port 9180 behind the host firewall instead of publishing it through Docker.
+          extraOptions = [ "--network=host" ];
+          environment = {
+            SERVER_NAME = "asus";
+            SERVER_TYPE = "jellyfin";
+            SERVER_URL = "http://asus:8096";
+            SERVER_LOCK = "true";
+            ANALYTICS_DISABLED = "true";
+          };
+        };
+      };
+
       systemd.tmpfiles.rules = map (path: "d /srv/media${path} 2750 amronos jellyfin -") [
         ""
         "/movies"
