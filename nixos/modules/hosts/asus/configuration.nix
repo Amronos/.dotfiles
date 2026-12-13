@@ -85,6 +85,11 @@
 
       environment.systemPackages = with pkgs; [
         ghostty.terminfo
+        (writeShellApplication {
+          name = "yt";
+          runtimeInputs = [ yt-dlp ];
+          text = builtins.readFile ./yt.sh;
+        })
       ];
 
       programs.bash = {
