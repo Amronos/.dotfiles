@@ -28,6 +28,36 @@
       services.openssh.enable = lib.mkForce false;
       networking.firewall.trustedInterfaces = [ "tailscale0" ];
 
+      hardware.graphics.enable = true;
+      services.jellyfin = {
+        enable = true;
+        hardwareAcceleration = {
+          enable = true;
+          type = "vaapi";
+          device = "/dev/dri/renderD128";
+        };
+        forceEncodingConfig = true;
+        transcoding = {
+          enableHardwareEncoding = true;
+          hardwareDecodingCodecs = {
+            h264 = true;
+            hevc = true;
+            hevc10bit = true;
+          };
+        };
+      };
+      users.users.jellyfin.extraGroups = [ "render" ];
+
+      systemd.tmpfiles.rules = map (path: "d /srv/media${path} 2750 amronos jellyfin -") [
+        ""
+        "/movies"
+        "/shows"
+        "/music"
+        "/personal-videos"
+        "/audiobooks"
+        "/podcasts"
+      ];
+
       services.tailscale = {
         useRoutingFeatures = "server";
         extraSetFlags = [ "--advertise-exit-node" ];
