@@ -13,6 +13,7 @@
         self.nixosModules.hardwareInterfacing
         self.nixosModules.gaming
         self.nixosModules.git
+        self.nixosModules.hotspot
         self.nixosModules.languages
         self.nixosModules.media
         self.nixosModules.networking
