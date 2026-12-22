@@ -2,8 +2,6 @@
 # the kernel forbids starting an AP on 5 GHz, so the station moves to 2.4 GHz
 # and the hotspot runs on a second interface on the station's channel.
 
-station=wlp0s20f3
-ap=ap0
 profile=Hotspot
 
 station_profile() {
